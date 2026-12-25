@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5ef">
+  <title>AI พิชิต 4ภัย สร้างโรงเรียนปลอดภัย</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="robot-idle.png" as="image">
+  <link rel="preload" href="robot-run.png" as="image">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <button class="brand" id="brand" type="button" aria-label="หน้าแรก"><span class="brand-icon" data-icon="shield"></span><span><strong>AI พิชิต 4ภัย</strong><small>โรงเรียนวัดสามัคคีธรรม</small></span></button>
+      <button class="soft music-toggle" id="music-toggle" type="button" aria-pressed="false"><span id="music-icon" data-icon="music-off"></span><span id="music-label">เปิดเพลง</span></button>
+    </header>
+    <main>
+      <section id="home" class="screen">
+        <div class="intro">
+          <div class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-type">
+              <div class="eyebrow"><span></span>เกมเพื่อการเรียนรู้</div>
+              <h1>AI พิชิต <em>4ภัย</em><span>สร้างโรงเรียนปลอดภัย</span></h1>
+              <p>ขยับหุ่นยนต์ผู้พิทักษ์ไปรับไอเทมที่ตกลงมา<br class="desktop"> และตอบคำถามเพื่อดูแลเพื่อนและโรงเรียนของเรา</p>
+              <div class="hero-tags"><span><i data-icon="layers"></i> 3 ด่าน</span><span><i data-icon="clock"></i> ด่านละ 1 นาที</span></div>
+            </div>
+            <div class="orbit"></div>
+            <div class="hero-bot"></div>
+            <div class="sparks" aria-hidden="true"><b>✦</b><b>✧</b><b>✦</b><b>✧</b></div>
+          </div>
+          <form class="setup" id="setup">
+            <div class="setup-icon" data-icon="gamepad"></div>
+            <h2>เริ่มภารกิจ</h2>
+            <p>เตรียมพร้อมรับไอเทม</p>
+            <label for="player">ชื่อผู้เล่น</label>
+            <div class="input-wrap"><i data-icon="user"></i><input id="player" maxlength="24" placeholder="พิมพ์ชื่อของคุณ" autocomplete="off" required></div>
+            <fieldset>
+              <legend>ระดับความยาก</legend>
+              <div class="levels">
+                <label><input type="radio" name="level" value="easy" checked><span>ง่าย</span></label>
+                <label><input type="radio" name="level" value="normal"><span>ปานกลาง</span></label>
+                <label><input type="radio" name="level" value="hard"><span>ยาก</span></label>
+              </div>
+            </fieldset>
+            <button class="primary start" type="submit"><span data-icon="play"></span>เริ่มเกม<span class="arrow" data-icon="right"></span></button>
+            <div class="secondary"><button type="button" class="soft" data-dialog="help"><span data-icon="help"></span>วิธีเล่น</button><button type="button" class="soft" data-dialog="learn"><span data-icon="book"></span>สาระความรู้</button></div>
+          </form>
+        </div>
+        <section class="home-learn" aria-labelledby="hazards-title">
+          <h2 id="hazards-title">รู้จัก 4 ภัยในโรงเรียน</h2>
+          <div id="hazard-cards" class="hazard-cards"></div>
+        </section>
+      </section>
+
+      <section id="play" class="screen" hidden>
+        <div class="play-top">
+          <div class="stage-title"><div class="eyebrow"><span></span> <span id="stage-index"></span></div><h1 id="stage-title"></h1></div>
+          <div class="play-actions"><button class="soft" id="pause" type="button"><span data-icon="pause"></span>หยุดเกม</button><button class="soft" id="exit" type="button"><span data-icon="exit"></span>ออกจากเกม</button></div>
+        </div>
+        <div class="hud">
+          <div><small><i data-icon="user"></i>ผู้เล่น</small><strong id="hud-name"></strong></div>
+          <div><small><i data-icon="star"></i>คะแนน</small><strong id="score">0</strong></div>
+          <div><small><i data-icon="clock"></i>เวลาที่เหลือ</small><strong id="timer">1:00</strong></div>
+          <div class="power" id="power"><small><i data-icon="zap"></i>พลังงานหุ่นยนต์ <b id="energy-label" aria-live="polite">5/5</b></small><div class="energy" id="energy" role="progressbar" aria-label="พลังงานหุ่นยนต์" aria-valuemax="5" aria-valuemin="0" aria-valuenow="5"><span></span><span></span><span></span><span></span><span></span></div></div>
+        </div>
+        <div class="arena day" id="arena" aria-label="สนามรับไอเทม">
+          <div class="scenery"></div><div class="sky-effects"></div>
+          <div class="night-fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="drop-area" id="drop-area">
+            <div id="items"></div>
+            <div id="quiz-drops" aria-live="polite"></div>
+            <div class="foot-dust" id="foot-dust" aria-hidden="true"></div>
+            <div id="runner" class="runner">
+              <div class="bot run" id="bot" aria-hidden="true">
+                <div class="bot-shadow"></div>
+                <div class="bot-sprite"></div>
+              </div>
+              <div id="pickup-effects" class="pickup-effects" aria-hidden="true"></div>
+            </div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+          </div>
+          <div id="overlay" class="overlay" hidden>
+            <div class="stage-wash" id="stage-wash" aria-hidden="true" hidden></div>
+            <div id="countdown" class="countdown" hidden><small id="countdown-stage"></small><strong id="countdown-value"></strong></div>
+            <section class="modal quiz" id="quiz" hidden aria-labelledby="quiz-question">
+              <div class="quiz-header">
+                <span class="quiz-mark" data-icon="test"></span>
+                <div><div class="quiz-number" id="quiz-number"></div><h2 id="quiz-question"></h2></div>
+              </div>
+              <div class="quiz-body">
+                <div id="answers" role="group" aria-label="ตัวเลือกคำตอบ"></div>
+                <div class="quiz-feedback" id="quiz-feedback" role="status" aria-atomic="true" hidden>
+                  <span class="quiz-outcome-icon" id="quiz-outcome-icon" aria-hidden="true"></span>
+                  <div class="quiz-outcome"><strong id="quiz-outcome"></strong><p id="quiz-explanation"></p></div>
+                  <strong class="quiz-points" id="quiz-points"></strong>
+                </div>
+                <button type="button" class="primary" id="quiz-next" hidden>เล่นต่อ <span data-icon="right"></span></button>
+              </div>
+            </section>
+            <section class="modal" id="paused" hidden><div class="setup-icon" data-icon="pause"></div><h2>หยุดเกมชั่วคราว</h2><button type="button" class="primary" id="resume">เล่นต่อ</button></section>
+            <section class="modal" id="exit-confirm" hidden><h2>ออกจากภารกิจนี้?</h2><p>คะแนนรอบนี้จะยังไม่ถูกบันทึก</p><div class="secondary"><button class="soft" id="cancel-exit" type="button">กลับไปเล่น</button><button class="primary" id="confirm-exit" type="button">ออกจากเกม</button></div></section>
+          </div>
+        </div>
+        <div class="controls"><button class="soft move-button" id="left" type="button" aria-label="ขยับซ้าย">←</button><p>กด <kbd>←</kbd> <kbd>→</kbd> หรือแตะแล้วลากเพื่อรับไอเทม</p><button class="soft move-button" id="right" type="button" aria-label="ขยับขวา">→</button></div>
+        <div class="score-flights" id="score-flights" aria-hidden="true"></div>
+      </section>
+
+      <section id="result" class="screen" hidden>
+        <div class="result-grid">
+          <section class="result-card" aria-labelledby="result-title">
+            <div class="result-art">
+              <canvas class="result-fireworks" id="result-fireworks" aria-hidden="true" hidden></canvas>
+              <div class="result-heading">
+                <div class="result-status"><span id="result-icon" aria-hidden="true"></span>ผลภารกิจ</div>
+                <h1 id="result-title"></h1>
+                <p id="result-caption"></p>
+              </div>
+              <div class="result-bot" aria-hidden="true"></div>
+            </div>
+            <div class="result-content">
+              <div class="score-box"><span class="score-icon" data-icon="star"></span><div class="score-total"><small>คะแนนรวม</small><strong id="result-score"></strong></div><div class="result-player"><span data-icon="user"></span><strong id="result-name"></strong></div></div>
+              <dl class="result-stats">
+                <div><span data-icon="layers"></span><dt>ผ่านด่าน</dt><dd id="result-stages"></dd></div>
+                <div><span data-icon="test"></span><dt>ตอบถูก</dt><dd id="result-answers"></dd></div>
+              </dl>
+              <div class="secondary result-actions"><button class="soft" id="home-again" type="button"><span data-icon="home"></span>หน้าแรก</button><button class="primary" id="restart" type="button"><span data-icon="play"></span>เล่นอีกครั้ง</button></div>
+            </div>
+          </section>
+          <section class="leaderboard" aria-labelledby="ranking-title">
+            <div class="ranking-header"><div class="setup-icon" data-icon="trophy"></div><div><h2 id="ranking-title">10 อันดับคะแนนสูงสุด</h2><p id="ranking-note">บันทึกไว้ในเบราว์เซอร์นี้</p></div></div>
+            <table><thead><tr><th scope="col">อันดับ</th><th scope="col">ผู้เล่น</th><th scope="col">คะแนน</th></tr></thead><tbody id="ranking"></tbody></table>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><span>โรงเรียนวัดสามัคคีธรรม</span><span>เล็ก ๆ ที่เราทำได้ เพื่อโรงเรียนที่ปลอดภัยขึ้น</span></footer>
+  </div>
+  <audio id="music-home" src="upbeat-menu.ogg" loop preload="auto" aria-hidden="true"></audio>
+  <audio id="music-play" src="upbeat-play.ogg" loop preload="auto" aria-hidden="true"></audio>
+  <audio id="button-tap" src="button-tap.ogg" preload="auto" aria-hidden="true"></audio>
+  <div class="cursor-trail" id="game-trail" aria-hidden="true"></div>
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="info-banner">
+      <div class="info-heading"><span class="info-icon" id="info-icon" aria-hidden="true"></span><h2 id="info-title"></h2></div>
+      <div class="info-bot" aria-hidden="true"></div>
+      <button class="soft close" id="close-info" type="button" aria-label="ปิด" autofocus>×</button>
+    </div>
+    <div id="info-content">
+      <div id="help-content" class="help-content" hidden>
+        <div class="guide-tile guide-controls">
+          <span class="guide-icon" data-icon="gamepad"></span>
+          <div><h3>ขยับหุ่นยนต์</h3><p>กด <kbd>←</kbd> <kbd>→</kbd> ค้างไว้ หรือแตะแล้วลากในสนามเพื่อรับไอเทมที่ตกลงมา</p></div>
+        </div>
+        <div class="guide-items">
+          <div class="guide-tile guide-good"><span class="guide-icon emoji" aria-hidden="true">🛡️</span><div><h3>รับไอเทมดี <span class="guide-points">+10</span></h3><p>พาหุ่นยนต์ไปรับไอเทมสีเขียวเพื่อเก็บคะแนน</p></div></div>
+          <div class="guide-tile guide-bad"><span class="guide-icon emoji" aria-hidden="true">💦</span><div><h3>หลบไอเทมเสี่ยง <span class="guide-points">−5</span></h3><p>เสียพลังงาน 1 ช่องต่อครั้ง โดนครบ 5 ครั้งจะจบเกม</p></div></div>
+        </div>
+        <div class="guide-tile guide-quiz">
+          <span class="guide-icon" data-icon="test"></span>
+          <div><h3>ตอบคำถามระหว่างด่าน</h3><p>มีไอคอนข้อสอบด่านละ 2 ข้อ คำถามจะเปิดเมื่อรับไอคอนหรือไอคอนตกพ้นสนาม เวลาจะหยุดขณะตอบ</p><div class="guide-scores"><span>ตอบถูก +20</span><span>ตอบผิด −10</span></div></div>
+        </div>
+        <div class="guide-note"><span data-icon="clock"></span><span>เล่น 3 ด่าน ด่านละ 1 นาที กด <kbd>P</kbd> หรือปุ่มหยุดเกมเมื่อต้องการพัก</span></div>
+      </div>
+      <div id="learn-content" class="learn-grid" hidden></div>
+    </div>
+    <div class="info-actions"><button class="soft" id="info-all" type="button" hidden><span data-icon="layers"></span>ดูครบทั้ง 4 ภัย</button><button class="primary" id="info-done" type="button">เข้าใจแล้ว<span data-icon="right"></span></button></div>
+    <div class="cursor-trail" id="dialog-trail" aria-hidden="true"></div>
+  </dialog>
+</body>
+</html>
